@@ -1,0 +1,14 @@
+{
+  "agent_name": "agnigate-thin-client",
+  "agent_id": "replace-with-unique-agent-id",
+  "server_url": "wss://replace-with-your-server.example/ws",
+  "telemetry_interval_seconds": 30,
+  "heartbeat_interval_seconds": 15,
+  "reconnect_initial_seconds": 1,
+  "reconnect_maximum_seconds": 30,
+  "queue_directory": "/var/lib/agnigate-agent/queue",
+  "queue_maximum_bytes": 268435456,
+  "queue_maximum_records": 10000,
+  "queue_retention_hours": 168,
+  "log_level": "info"
+}

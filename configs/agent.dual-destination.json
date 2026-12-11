@@ -1,0 +1,27 @@
+{
+  "agent_name": "agnigate-thin-client-dev",
+  "agent_id": "dev-agent-001",
+  "telemetry_interval_seconds": 30,
+  "heartbeat_interval_seconds": 15,
+  "reconnect_initial_seconds": 1,
+  "reconnect_maximum_seconds": 30,
+  "queue_directory": "./data/queue",
+  "queue_maximum_bytes": 268435456,
+  "queue_maximum_records": 10000,
+  "queue_retention_hours": 168,
+  "log_level": "info",
+  "destinations": [
+    {
+      "name": "local_nms",
+      "server_url": "ws://192.168.100.40:8443/ws",
+      "enabled": true,
+      "allow_insecure_ws": true
+    },
+    {
+      "name": "cloud_nms",
+      "server_url": "ws://189.31.38.191:3004/ws",
+      "enabled": true,
+      "allow_insecure_ws": true
+    }
+  ]
+}

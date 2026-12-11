@@ -1,0 +1,10 @@
+{
+  "agent_name": "agnigate-thin-client",
+  "agent_id": "agnigate-thin-client-local",
+  "server_url": "ws://localhost:8080/ws",
+  "telemetry_interval_seconds": 30,
+  "heartbeat_interval_seconds": 15,
+  "reconnect_initial_seconds": 1,
+  "reconnect_maximum_seconds": 30,
+  "log_level": "info"
+}

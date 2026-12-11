@@ -1,0 +1,72 @@
+# Dual NMS Telemetry Delivery - Changes Summary
+
+## Modified Files
+
+### Core Implementation (3 files)
+- internal/config/config.go           [+412 lines] Configuration with destinations array
+- internal/agent/agent.go             [rewritten]  Per-destination delivery loops
+- internal/transport/websocket/client.go [+58 lines]  Per-destination client constructor
+
+### Test Files (3 files)
+- internal/config/config_test.go      [+156 lines] Destination config tests
+- internal/agent/agent_test.go        [+248 lines] Dual-destination integration tests
+- internal/agent/telemetry_test.go    [modified]   Updated for destination struct
+
+### Documentation (3 new files)
+- DUAL_DESTINATION_GUIDE.md           [new]  User guide with examples
+- IMPLEMENTATION_REPORT.md            [new]  Technical implementation report
+- configs/agent.dual-destination.json [new]  Example dual-destination config
+- CHANGES_SUMMARY.txt                 [new]  This file
+
+## Test Results
+
+All tests passing:
+- 11 test packages
+- 100+ test cases
+- go fmt ./... ✓
+- go vet ./... ✓
+- Backward compatibility verified ✓
+
+## Build
+
+Build successful:
+$ go build -o dist/agnigate-thin-client-linux-amd64 ./cmd/agent
+(no errors)
+
+## Key Features Implemented
+
+✓ Independent WebSocket connections per destination
+✓ Isolated persistent queues (per-destination subdirectories)
+✓ Independent retry/reconnection with exponential backoff
+✓ Per-destination API key management (environment variables)
+✓ Full backward compatibility (existing configs work unchanged)
+✓ Destination-specific logging and status
+✓ Independent failure handling (one destination failure doesn't block another)
+
+## Configuration Example
+
+{
+  "agent_id": "agent-1",
+  "telemetry_interval_seconds": 30,
+  "destinations": [
+    {"name": "local_nms", "server_url": "wss://10.0.0.1/ws"},
+    {"name": "cloud_nms", "server_url": "wss://cloud.example.com/ws"}
+  ]
+}
+
+Environment variables:
+export AGNI_GATE_API_KEY_LOCAL_NMS=local-secret
+export AGNI_GATE_API_KEY_CLOUD_NMS=cloud-secret
+
+## Verification Commands
+
+# Run all tests
+go test ./...
+
+# Build
+go build -o dist/agnigate-thin-client-linux-amd64 ./cmd/agent
+
+# Run with dual-destination config
+export AGNI_GATE_API_KEY_LOCAL_NMS=local-secret
+export AGNI_GATE_API_KEY_CLOUD_NMS=cloud-secret
+./dist/agnigate-thin-client-linux-amd64 -config configs/agent.dual-destination.json

@@ -1,0 +1,26 @@
+[Unit]
+Description=AgniGate Thin Client Endpoint Agent
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=agnigate-agent
+Group=agnigate-agent
+UMask=0077
+EnvironmentFile=/etc/agnigate-agent/agent.env
+ExecStart=/opt/agnigate-agent/agnigate-agent -config /etc/agnigate-agent/agent.json
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30s
+KillSignal=SIGTERM
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+StateDirectory=agnigate-agent
+StateDirectoryMode=0700
+ReadWritePaths=/var/lib/agnigate-agent
+
+[Install]
+WantedBy=multi-user.target
